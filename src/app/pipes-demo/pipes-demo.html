@@ -1,0 +1,57 @@
+<h1>Angular Pipes Demo</h1>
+
+<section class="card">
+  <h3>Date Pipes</h3>
+  <p>Today's date: {{presentDate | date}}</p>
+  <p>Short date: {{presentDate | date:'shortDate'}}</p>
+  <p>Full date: {{presentDate | date:'fullDate'}}</p>
+  <p>Formatted date: {{presentDate | date:'MM/dd/yy'}}</p>
+  <p>Hours & minutes: {{presentDate | date:'h:mm a'}}</p>
+</section>
+
+<section class="card">
+  <h3>Date with Case</h3>
+  <p>Uppercase: {{presentDate | date:'fullDate' | uppercase}}</p>
+  <p>Lowercase: {{presentDate | date:'medium' | lowercase}}</p>
+</section>
+
+<section class="card">
+  <h3>Currency Pipe</h3>
+  <p class="currency">{{price | currency:'USD':true}}</p>
+  <p class="currency">{{price | currency:'PHP':true}}</p>
+</section>
+
+<section class="card">
+  <h3>Slice Pipe</h3>
+  <div class="array-output">
+    <span class="array-item" *ngFor="let f of fruits | slice:2">{{f}}</span>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Async / Time</h3>
+  <p class="time-display">{{ time$ | async | date:'mediumTime' }}</p>
+</section>
+
+<section class="card">
+  <h3>Decimal / Number Pipe</h3>
+  <p class="number">{{decimalnum1 | number:'3.1'}}</p>
+  <p class="number">{{decimalnum2 | number:'2.1-4'}}</p>
+</section>
+
+<section class="card">
+  <h3>Title Case Pipe</h3>
+  <p>{{ titleText | titlecase }}</p>
+</section>
+
+<section class="card">
+  <h3>Percent Pipe</h3>
+  <p class="percent">Completion: {{ completionRate | percent }}</p>
+  <p class="percent">Growth Rate: {{ growthRate | percent:'1.2-2' }}</p>
+</section>
+
+<section class="card">
+  <h3>JSON Pipe</h3>
+  <pre class="json-output">{{ fruits | json }}</pre>
+</section>
+
